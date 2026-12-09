@@ -1,0 +1,24 @@
+services:
+  t3web:
+    image: ghcr.io/cazelt/t3web:latest
+    pull_policy: always
+    container_name: t3web
+    restart: unless-stopped
+
+    # iStoreOS 是 Linux 宿主，host 网络才能扫描局域网设备
+    network_mode: host
+
+    # 数据持久化
+    volumes:
+      - ./data:/app/data
+
+    environment:
+      - T3_UI_USER=admin
+      - T3_UI_PASS=admin123
+      - T3_TOKEN_TTL=86400
+      - T3_LAN_DEVICE_KEY=change-me-to-a-random-string
+      - T3_DATA_DIR=/app/data
+      - T3_DB=/app/data/app.db
+
+    # 若 8080 被占用，取消下面一行注释并修改端口
+    # command: ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8090"]
