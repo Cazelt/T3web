@@ -30,7 +30,7 @@ ENV PYTHONPATH=/app \
     T3_DATA_DIR=/app/data \
     T3_DB=/app/data/app.db
 
-EXPOSE 8080
+EXPOSE 8090
 
 # 容器内必须绑定 0.0.0.0，端口映射到宿主机后才能访问
-CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8080"]
+CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8090"]
